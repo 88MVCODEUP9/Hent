@@ -10,9 +10,12 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  // O repositório no GitHub se chama MV-Biblioteca (hífen) — o base precisa
-  // bater com o nome do repo, senão todos os assets dão 404 e a página fica branca.
-  base: '/MV-Biblioteca/',
+  // O repositório no GitHub se chama Hent — o base precisa bater com o nome
+  // do repo, senão todos os assets dão 404 e a página fica branca.
+  // Em CI o valor vem do actions/configure-pages (output base_path), que é a
+  // fonte da verdade: se o repo for renomeado ou usar domínio próprio, o build
+  // se ajusta sozinho. Localmente cai no default abaixo.
+  base: process.env.VITE_BASE === undefined ? '/Hent/' : process.env.VITE_BASE || '/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
