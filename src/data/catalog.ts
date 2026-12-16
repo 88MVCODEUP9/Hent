@@ -750,6 +750,66 @@ const RAW_PRELOADED_BOOKS: Book[] = [
     subCollectionId: "Minha Vida Sexual Em Tóquio",
     addedDate: "2026-12-16T00:00:00.000Z",
   },
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // Os Segredos Ocultos da Tia Kaoru
+  // ═══════════════════════════════════════════════════════════════════════
+  
+  {
+    id: "67",
+    title: "Capítulos-1",
+    author: "Hyji",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-1.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-1.webp",
+    collectionId: "Hyji",
+    subCollectionId: "Os Segredos Ocultos da Tia Kaoru",
+    addedDate: "2026-12-16T00:00:00.000Z",
+  },
+  {
+    id: "68",
+    title: "Capítulos-2",
+    author: "Hyji",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-2.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-2.webp",
+    collectionId: "Hyji",
+    subCollectionId: "Os Segredos Ocultos da Tia Kaoru",
+    addedDate: "2026-12-16T00:00:00.000Z",
+  },
+  {
+    id: "69",
+    title: "Capítulos-3",
+    author: "Hyji",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-3.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-3.webp",
+    collectionId: "Hyji",
+    subCollectionId: "Os Segredos Ocultos da Tia Kaoru",
+    addedDate: "2026-12-16T00:00:00.000Z",
+  },
+  {
+    id: "70",
+    title: "Capítulos-4",
+    author: "Hyji",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-4.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-4.webp",
+    collectionId: "Hyji",
+    subCollectionId: "Os Segredos Ocultos da Tia Kaoru",
+    addedDate: "2026-12-16T00:00:00.000Z",
+  },
+  {
+    id: "71",
+    title: "Capítulos-5",
+    author: "Hyji",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-5.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/35301945caed9fea4a031a2ebfa73ebb8261de42/Hyji/Os%20Segredos%20Ocultos%20da%20Tia%20Kaoru/Cap%C3%ADtulos-5.webp",
+    collectionId: "Hyji",
+    subCollectionId: "Os Segredos Ocultos da Tia Kaoru",
+    addedDate: "2026-12-16T00:00:00.000Z",
+  },
   
 ];
 
