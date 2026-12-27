@@ -1,5 +1,6 @@
 # Leia Livro De Graça: 
-https://88mvcodeup9.github.io/Hent/
+- **Site novo (este repositório, catálogo de `src/data/catalog.ts`)**: https://88mvcodeup9.github.io/Hent/
+- Site antigo (repo MV-Biblioteca): https://88mvcodeup9.github.io/MV-Biblioteca/
 <br>
 [# APP MV_Biblioteca](https://pdariusxvii.github.io/mv-collection-exposicao/#/projeto/mv-biblioteca)
 
@@ -55,7 +56,20 @@ Para ativar o deploy automático:
 
 1. Faça push do projeto para o repositório GitHub (branch `main`).
 2. Em **Settings → Pages → Source**, escolha **GitHub Actions**.
-3. Confirme que o arquivo [vite.config.ts](vite.config.ts) está com `base: '/MV-Biblioteca/'` (o nome do repo precisa bater com o `base`).
+3. Confirme que o arquivo [vite.config.ts](vite.config.ts) está com `base: '/Hent/'` (o nome do repo precisa bater com o `base`).
+
+### App WebView
+
+Os dois sites publicam no mesmo origin (`88mvcodeup9.github.io`), então tudo que
+é estado do navegador é isolado por site via `src/lib/siteStorage.ts`: cache do
+service worker, histórico, downloads (IndexedDB), página salva e zoom. Sem esse
+namespace, o app que abre os dois endereços misturava os dados de um no outro
+(os ids de livro colidem).
+
+- `npm run dev` → http://localhost:5173/Hent/
+- Endereços para o app: `https://88mvcodeup9.github.io/Hent/` e `https://88mvcodeup9.github.io/MV-Biblioteca/`
+- O service worker usa rede primeiro (cache só offline) e é revalidado a cada
+  abertura, para o catálogo novo aparecer sem limpar os dados do WebView.
 
 Para publicar manualmente, sem Actions:
 

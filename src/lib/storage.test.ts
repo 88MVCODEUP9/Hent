@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PRELOADED_BOOKS } from '@/data/catalog';
-import { loadInitialBooks, loadRecentIds, saveRecentIds, MAX_RECENT } from './storage';
+import { loadInitialBooks, loadRecentIds, saveRecentIds, MAX_RECENT, RECENT_STORAGE_KEY } from './storage';
 
 
 describe('armazenamento da biblioteca', () => {
@@ -10,7 +10,7 @@ describe('armazenamento da biblioteca', () => {
   });
 
   it('remove entradas inválidas e repetidas do histórico e limita seu tamanho', () => {
-    localStorage.setItem('estante_recent_v1', JSON.stringify([null, 'a', 'a', ...Array.from({ length: 20 }, (_, i) => String(i))]));
+    localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify([null, 'a', 'a', ...Array.from({ length: 20 }, (_, i) => String(i))]));
     expect(loadRecentIds()).toHaveLength(MAX_RECENT);
     expect(loadRecentIds().slice(0, 2)).toEqual(['a', '0']);
   });

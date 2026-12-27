@@ -1,7 +1,9 @@
 import { PRELOADED_BOOKS } from '@/data/catalog';
+import { siteKey } from './siteStorage';
 import type { Book } from './library';
 
-const RECENT_STORAGE_KEY = 'estante_recent_v1';
+// Namespace por site: o MV-Biblioteca usa a mesma chave no mesmo origin.
+export const RECENT_STORAGE_KEY = siteKey('estante_recent_v1');
 export const MAX_RECENT = 8;
 
 

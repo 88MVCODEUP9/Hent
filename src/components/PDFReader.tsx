@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { OfflineButton } from './OfflineButton';
 import { getSaved } from '@/lib/offlineBooks';
 import { isInsideApp } from '@/lib/platform';
+import { siteKey } from '@/lib/siteStorage';
 
 import type { ReaderShellHandle } from './reader/ReaderShell';
 
@@ -147,7 +148,7 @@ export function PDFReader({
   })();
   const [numPages, setNumPages] = useState(0);
   const [pageNumber, setPageNumber] = useState(() => {
-    try { return Number(localStorage.getItem(`mv_page:${bookId}`)) || 1; } catch { return 1; }
+    try { return Number(localStorage.getItem(siteKey(`mv_page:${bookId}`))) || 1; } catch { return 1; }
   });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

@@ -8,6 +8,7 @@ import {
   type RefObject,
 } from 'react';
 import { LockKeyhole, LockKeyholeOpen, Minus, Plus } from 'lucide-react';
+import { siteKey } from '@/lib/siteStorage';
 
 /* ─────────────────────────────────────────────────────────────────────────
    ZoomBar — barra fina flutuante só da tela de leitura
@@ -373,7 +374,8 @@ const DEFAULT_ZOOM = 100;
 const ZOOM_STEP = 5;
 
 function readZoom(key?: string): number | null {
-  try { return Number(localStorage.getItem(`mv_zoom:${key}`)) || null; } catch { return null; }
+  if (!key) return null;
+  try { return Number(localStorage.getItem(siteKey(`mv_zoom:${key}`))) || null; } catch { return null; }
 }
 
 export function usePageZoom({
@@ -393,8 +395,8 @@ export function usePageZoom({
   useEffect(() => {
     if (!storageKey) return;
     try {
-      if (zoomMode === 'manual') localStorage.setItem(`mv_zoom:${storageKey}`, String(scale));
-      else localStorage.removeItem(`mv_zoom:${storageKey}`);
+      if (zoomMode === 'manual') localStorage.setItem(siteKey(`mv_zoom:${storageKey}`), String(scale));
+      else localStorage.removeItem(siteKey(`mv_zoom:${storageKey}`));
     } catch { /* opcional */ }
   }, [storageKey, zoomMode, scale]);
 

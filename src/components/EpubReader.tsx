@@ -6,6 +6,7 @@ import type { Book, Contents, Location, NavItem, Rendition } from 'epubjs';
 import { OfflineButton } from './OfflineButton';
 import { getSaved } from '@/lib/offlineBooks';
 import { isInsideApp } from '@/lib/platform';
+import { siteKey } from '@/lib/siteStorage';
 import { List, RotateCcw } from 'lucide-react';
 
 import {
@@ -177,13 +178,13 @@ export function EpubReader({
 
   const [wide] = useState(() => window.innerWidth >= 900 && window.innerWidth > window.innerHeight);
   const width = wide ? PAGE_WIDTH * 2 : PAGE_WIDTH;
-  const cfiKey = `mv_cfi:${bookId}`;
+  const cfiKey = siteKey(`mv_cfi:${bookId}`);
 
   const [prefs, setPrefs] = useState<{ theme: number; size: number }>(() => {
-    try { return { theme: 0, size: 17, ...JSON.parse(localStorage.getItem('mv_epub_prefs') ?? '{}') }; } catch { return { theme: 0, size: 17 }; }
+    try { return { theme: 0, size: 17, ...JSON.parse(localStorage.getItem(siteKey('mv_epub_prefs')) ?? '{}') }; } catch { return { theme: 0, size: 17 }; }
   });
   useEffect(() => {
-    try { localStorage.setItem('mv_epub_prefs', JSON.stringify(prefs)); } catch { /* opcional */ }
+    try { localStorage.setItem(siteKey('mv_epub_prefs'), JSON.stringify(prefs)); } catch { /* opcional */ }
     const themes = renditionRef.current?.themes;
     if (!themes || loading) return;
     const [color, background] = THEMES[prefs.theme] ?? THEMES[0];

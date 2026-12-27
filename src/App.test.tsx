@@ -3,6 +3,21 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
+import { RECENT_STORAGE_KEY } from '@/lib/storage';
+import { PRELOADED_BOOKS } from '@/data/catalog';
+
+// Expectativas derivadas do catálogo: mudar src/data/catalog.ts não quebra o teste.
+const TOTAL = PRELOADED_BOOKS.length;
+const EPUBS = PRELOADED_BOOKS.filter(book => book.fileType === 'epub').length;
+const PDFS = PRELOADED_BOOKS.filter(book => book.fileType === 'pdf').length;
+const ROOT_COLLECTION = 'Sinful Lust';
+// Primeira subcoleção real de "Sinful Lust" — o nome vem do catálogo, não de um
+// fixture antigo (Marvel/Harry Potter), que já não existe mais.
+const SUB_COLLECTION =
+  PRELOADED_BOOKS.find(book => book.collectionId === ROOT_COLLECTION && book.subCollectionId)?.subCollectionId ?? '';
+const SUB_COLLECTION_BOOKS = PRELOADED_BOOKS.filter(
+  book => book.collectionId === SUB_COLLECTION || book.subCollectionId === SUB_COLLECTION,
+).length;
 
 // Os leitores reais dependem de pdf.js/epub.js (canvas, workers): troca por stubs leves.
 vi.mock('@/components/PDFReader', () => ({
@@ -20,7 +35,7 @@ describe('App — estante', () => {
   it('mostra o título e todos os livros pré-carregados', () => {
     render(<App />);
     expect(screen.getAllByText('Minha Estante').length).toBeGreaterThan(0);
-    expect(bookButtons().length).toBeGreaterThan(100);
+    expect(bookButtons()).toHaveLength(TOTAL);
   });
 
   it('busca por título ignorando acentos e limpa com o botão X', async () => {
@@ -28,7 +43,7 @@ describe('App — estante', () => {
     render(<App />);
     const total = bookButtons().length;
 
-    await user.type(screen.getByLabelText('Buscar livros'), 'crepusculo');
+    await user.type(screen.getByLabelText('Buscar livros'), 'lizana');
     const found = bookButtons();
     expect(found.length).toBeGreaterThan(0);
     expect(found.length).toBeLessThan(total);
@@ -43,21 +58,20 @@ describe('App — estante', () => {
     await user.type(screen.getByLabelText('Buscar livros'), 'zzzxxxqqq');
     expect(screen.getByText('Nenhum livro encontrado')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Limpar busca e filtros' }));
-    expect(bookButtons().length).toBeGreaterThan(100);
+    expect(bookButtons()).toHaveLength(TOTAL);
   });
 
   it('filtra por formato e volta para todos', async () => {
     const user = userEvent.setup();
     render(<App />);
     const total = bookButtons().length;
+    expect(total).toBe(TOTAL);
 
     await user.click(screen.getByRole('button', { name: 'EPUB' }));
-    const epubs = bookButtons().length;
-    expect(epubs).toBeGreaterThan(0);
-    expect(epubs).toBeLessThan(total);
+    expect(bookButtons()).toHaveLength(EPUBS);
 
     await user.click(screen.getByRole('button', { name: 'PDF' }));
-    expect(bookButtons().length + epubs).toBe(total);
+    expect(bookButtons()).toHaveLength(PDFS);
 
     await user.click(screen.getByRole('button', { name: 'Todos' }));
     expect(bookButtons().length).toBe(total);
@@ -82,18 +96,18 @@ describe('App — estante', () => {
 });
 
 describe('App — coleções', () => {
-  it('navega Coleções → Marvel → subcoleção → voltar', async () => {
+  it('navega Coleções → coleção → subcoleção → voltar', async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('button', { name: /Coleções/ }));
-    await user.click(screen.getByText('Marvel'));
-    expect(screen.getByText('Guerras Secretas (1984)')).toBeInTheDocument();
+    await user.click(screen.getByText(ROOT_COLLECTION));
+    expect(screen.getByText(SUB_COLLECTION)).toBeInTheDocument();
 
-    await user.click(screen.getByText('Guerras Secretas (1984)'));
-    expect(bookButtons().length).toBe(12);
+    await user.click(screen.getByText(SUB_COLLECTION));
+    expect(bookButtons()).toHaveLength(SUB_COLLECTION_BOOKS);
 
     await user.click(screen.getByRole('button', { name: 'Voltar' }));
-    expect(screen.getByText('Guerras Secretas II (1985)')).toBeInTheDocument();
+    expect(screen.getByText(SUB_COLLECTION)).toBeInTheDocument();
   });
 });
 
@@ -105,7 +119,7 @@ describe('App — leitor', () => {
 
     await user.click(bookButtons()[0]);
     expect(await screen.findByTestId('pdf-reader')).toBeInTheDocument();
-    expect(JSON.parse(window.localStorage.getItem('estante_recent_v1')!)).toHaveLength(1);
+    expect(JSON.parse(window.localStorage.getItem(RECENT_STORAGE_KEY)!)).toHaveLength(1);
     expect(document.title).toMatch(/Minha Estante/);
 
     await user.click(screen.getByRole('button', { name: 'fechar' }));
@@ -157,7 +171,7 @@ describe('App — leitor', () => {
     expect(await screen.findByTestId('pdf-reader')).toBeInTheDocument();
     window.history.back();
     await vi.waitFor(() => expect(screen.queryByTestId('pdf-reader')).toBeNull());
-    expect(bookButtons().length).toBeGreaterThan(100);
+    expect(bookButtons()).toHaveLength(TOTAL);
   });
 });
 
@@ -168,11 +182,11 @@ describe('App — navegação sem filtros presos', () => {
     render(<App />);
     const nav = within(screen.getByRole('navigation', { name: 'Principal' }));
     await user.click(nav.getByRole('button', { name: /Coleções/ }));
-    await user.click(screen.getByText('Marvel'));
-    expect(screen.getByText('Guerras Secretas (1984)')).toBeInTheDocument();
+    await user.click(screen.getByText(ROOT_COLLECTION));
+    expect(screen.getByText(SUB_COLLECTION)).toBeInTheDocument();
     await user.click(nav.getByRole('button', { name: /Coleções/ }));
-    expect(screen.getByText('Harry Potter')).toBeInTheDocument();
-    expect(screen.queryByText('Guerras Secretas (1984)')).toBeNull();
+    expect(screen.getByText(ROOT_COLLECTION)).toBeInTheDocument();
+    expect(screen.queryByText(SUB_COLLECTION)).toBeNull();
   });
 
   it('não leva busca e formato antigos para uma nova coleção', async () => {
@@ -182,9 +196,9 @@ describe('App — navegação sem filtros presos', () => {
     await user.click(screen.getByRole('button', { name: 'EPUB' }));
     const nav = within(screen.getByRole('navigation', { name: 'Principal' }));
     await user.click(nav.getByRole('button', { name: /Coleções/ }));
-    await user.click(screen.getByText('Marvel'));
-    await user.click(screen.getByText('Guerras Secretas (1984)'));
-    expect(bookButtons()).toHaveLength(12);
+    await user.click(screen.getByText(ROOT_COLLECTION));
+    await user.click(screen.getByText(SUB_COLLECTION));
+    expect(bookButtons()).toHaveLength(SUB_COLLECTION_BOOKS);
     expect(screen.getByLabelText('Buscar livros')).toHaveValue('');
   });
 });

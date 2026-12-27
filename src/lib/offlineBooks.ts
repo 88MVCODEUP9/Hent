@@ -1,9 +1,12 @@
+import { siteDbName } from './siteStorage';
+
 export interface SavedBook { id: string; url: string; title: string; data: ArrayBuffer }
 export type Status = { saved?: boolean; progress?: number; error?: string };
 
 function run<T>(mode: IDBTransactionMode, op: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open('mv-biblioteca-offline', 2);
+    // Banco por site: os ids de livro dos dois sites se sobrepõem.
+    const open = indexedDB.open(siteDbName('mv-biblioteca-offline'), 2);
     open.onupgradeneeded = () => {
       if (open.result.objectStoreNames.contains('books')) open.result.deleteObjectStore('books');
       open.result.createObjectStore('books', { keyPath: 'id' });

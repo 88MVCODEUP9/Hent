@@ -33,6 +33,7 @@ import {
   ZoomBar,
 } from './reader-kit';
 import { MAX_ZOOM, MIN_ZOOM } from './ZoomBar';
+import { siteKey } from '@/lib/siteStorage';
 
 /* ─────────────────────────────────────────────────────────────────────────────
    ReaderShell
@@ -864,10 +865,10 @@ export function ReaderShell({
     try {
       if (continuousScroll && !restored.current) {
         restored.current = true;
-        const page = Number(localStorage.getItem(`mv_page:${storageKey}`));
+        const page = Number(localStorage.getItem(siteKey(`mv_page:${storageKey}`)));
         if (page > 1) { window.setTimeout(() => scrollToContinuousPage(page), 300); return; }
       }
-      localStorage.setItem(`mv_page:${storageKey}`, String(displayPage));
+      localStorage.setItem(siteKey(`mv_page:${storageKey}`), String(displayPage));
     } catch { /* opcional */ }
   }, [storageKey, ready, numPages, displayPage, continuousScroll, scrollToContinuousPage]);
   const pageLabel = `${displayPage ?? '—'} / ${numPages ?? '—'}`;
