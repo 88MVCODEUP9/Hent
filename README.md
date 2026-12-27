@@ -1,6 +1,5 @@
 # Leia Livro De Graça: 
-- **Site novo (este repositório, catálogo de `src/data/catalog.ts`)**: https://88mvcodeup9.github.io/Hent/
-- Site antigo (repo MV-Biblioteca): https://88mvcodeup9.github.io/MV-Biblioteca/
+- **Site novo (https://88mvcodeup9.github.io/Hent/)
 <br>
 [# APP MV_Biblioteca](https://pdariusxvii.github.io/mv-collection-exposicao/#/projeto/mv-biblioteca)
 
