@@ -1,9 +1,8 @@
 # Leia Livro De Graça: 
-- **Site novo (https://88mvcodeup9.github.io/Hent/)
+[#Site novo (https://88mvcodeup9.github.io/Hent/)]
 <br>
 [# APP MV_Biblioteca](https://pdariusxvii.github.io/mv-collection-exposicao/#/projeto/mv-biblioteca)
 
-Aplicativo de biblioteca digital em React + Vite para abrir livros em PDF/EPUB e organizar coleções.
 
 ## Requisitos
 
