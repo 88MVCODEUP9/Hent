@@ -80,6 +80,18 @@ const RAW_PRELOADED_BOOKS: Book[] = [
     addedDate: "2026-09-15T00:00:00.000Z",
   },
 
+    {
+    id: "7",
+    title: "Lizana to Homeless Capítulo 6",
+    author: "Zetto",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Sinful%20Lust/Lizana%20to%20Homeless/Lizana%20to%20Homeless%20Cap%C3%ADtulo%206.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Sinful%20Lust/Lizana%20to%20Homeless/Lizana%20to%20Homeless%20Cap%C3%ADtulo%206.webp",
+    collectionId: "Sinful Lust",
+    subCollectionId: "Lizana to Homeless",
+    addedDate: "2026-09-15T00:00:00.000Z",
+  },
+  
   {
     id: "8",
     title: "stop seducing me! 1",
