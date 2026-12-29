@@ -992,6 +992,122 @@ const RAW_PRELOADED_BOOKS: Book[] = [
   subCollectionId: "My Neighbor's Widow",
   addedDate: "2026-12-29T00:00:00.000Z",
 },
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // Tufos
+  // ═══════════════════════════════════════════════════════════════════════
+
+  {
+    id: "88",
+    title: "Os Puritanos 01",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/01.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/01.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "89",
+    title: "Os Puritanos 02",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/02.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/02.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "90",
+    title: "Os Puritanos 03",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/03.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/03.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "91",
+    title: "Os Puritanos 04",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/04.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/04.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "92",
+    title: "Os Puritanos 05",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/05.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/05.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "93",
+    title: "Os Puritanos 06",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/06.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/06.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "94",
+    title: "Os Puritanos 07",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/07.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/07.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "95",
+    title: "Os Puritanos 08",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/08.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/08.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "96",
+    title: "Os Puritanos 09",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/09.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/09.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  {
+    id: "97",
+    title: "Os Puritanos 10",
+    author: "Tufos",
+    fileType: "pdf",
+    filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/10.pdf",
+    coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Tufos/Os%20Puritanos/10.webp",
+    collectionId: "Tufos",
+    subCollectionId: "Os Puritanos",
+    addedDate: "2026-12-29T00:00:00.000Z"
+  },
+  
   
 ];
 
