@@ -899,7 +899,7 @@ const RAW_PRELOADED_BOOKS: Book[] = [
   author: "RoseBlue3D",
   fileType: "pdf",
   filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/RoseBlue3D/My%20Neighbor's%20Widow/08.pdf",
-  coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/RoseBlue3D/My%20Neighbor's%20Widow/08.webp",
+  coverPath: "https://github.com/Mvin2006/HQ/blob/main/RoseBlue3D/My%20Neighbor's%20Widow/08.webp?raw=true",
   collectionId: "RoseBlue3D",
   subCollectionId: "My Neighbor's Widow",
   addedDate: "2026-12-29T00:00:00.000Z",
