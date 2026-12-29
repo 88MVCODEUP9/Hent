@@ -812,6 +812,22 @@ const RAW_PRELOADED_BOOKS: Book[] = [
     subCollectionId: "Os Segredos Ocultos da Tia Kaoru",
     addedDate: "2026-12-16T00:00:00.000Z",
   },
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // My Neighbor's Widow
+  // ═══════════════════════════════════════════════════════════════════════
+  
+{
+  id: "72",
+  title: "My Neighbor's Widow 01",
+  author: "RoseBlue3D",
+  fileType: "pdf",
+  filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/RoseBlue3D/My%20Neighbor's%20Widow/01.pdf",
+  coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/RoseBlue3D/My%20Neighbor's%20Widow/01.webp",
+  collectionId: "RoseBlue3D",
+  subCollectionId: "My Neighbor's Widow",
+  addedDate: "2026-12-29T00:00:00.000Z",
+},
   
 ];
 
