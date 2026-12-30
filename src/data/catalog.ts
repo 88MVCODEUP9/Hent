@@ -1,4 +1,3 @@
-
 import { normalizeUrl, type Book, type Collection } from '@/lib/library';
 
 export const DEFAULT_COLLECTIONS: Collection[] = [
