@@ -1678,7 +1678,54 @@ const RAW_PRELOADED_BOOKS: Book[] = [
     addedDate: "2026-12-29T00:00:00.000Z"
   },
 
-  
+ // ═══════════════════════════════════════════════════════════════════════
+// Soubo Soukan
+// ═══════════════════════════════════════════════════════════════════════
+
+{
+  id: "149",
+  title: "Um Verão Que Nunca Vou Esquecer 01",
+  author: "Soubo Soukan",
+  fileType: "pdf",
+  filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/01.pdf",
+  coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/01.webp",
+  collectionId: "Soubo Soukan",
+  subCollectionId: "Um Verão Que Nunca Vou Esquecer",
+  addedDate: "2027-01-02T00:00:00.000Z"
+},
+{
+  id: "150",
+  title: "Um Verão Que Nunca Vou Esquecer 02",
+  author: "Soubo Soukan",
+  fileType: "pdf",
+  filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/02.pdf",
+  coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/02.webp",
+  collectionId: "Soubo Soukan",
+  subCollectionId: "Um Verão Que Nunca Vou Esquecer",
+  addedDate: "2027-01-02T00:00:00.000Z"
+},
+{
+  id: "151",
+  title: "Um Verão Que Nunca Vou Esquecer 03",
+  author: "Soubo Soukan",
+  fileType: "pdf",
+  filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/03.pdf",
+  coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/03.jpg",
+  collectionId: "Soubo Soukan",
+  subCollectionId: "Um Verão Que Nunca Vou Esquecer",
+  addedDate: "2027-01-02T00:00:00.000Z"
+},
+{
+  id: "152",
+  title: "Um Verão Que Nunca Vou Esquecer 04",
+  author: "Soubo Soukan",
+  fileType: "pdf",
+  filePath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/04.pdf",
+  coverPath: "https://raw.githubusercontent.com/Mvin2006/HQ/main/Soubo%20Soukan/Um%20Ver%C3%A3o%20Que%20Nunca%20Vou%20Esquecer/04.webp",
+  collectionId: "Soubo Soukan",
+  subCollectionId: "Um Verão Que Nunca Vou Esquecer",
+  addedDate: "2027-01-02T00:00:00.000Z"
+}, 
   
 ];
 
